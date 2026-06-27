@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="DifficultyConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/difficulty_config.gd" id="1_diff"]
+
+[resource]
+script = ExtResource("1_diff")
+gravity = 1520.0
+flap_impulse = -540.0
+max_fall_speed = 760.0
+base_scroll_speed = 245.0
+max_scroll_speed = 385.0
+speed_increase_per_point = 3.2
+base_gap_height = 255.0
+min_gap_height = 185.0
+gap_shrink_per_point = 1.6
+min_gap_center_y = 265.0
+max_gap_center_y = 835.0
+max_vertical_step = 245.0
+base_spawn_interval = 1.72
+min_spawn_interval = 1.24
+spawn_interval_shrink_per_point = 0.011
+coin_spawn_chance = 0.55

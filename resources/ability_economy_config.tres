@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="AbilityEconomyConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/ability_economy_config.gd" id="1_cfg"]
+
+[resource]
+script = ExtResource("1_cfg")
+price_sky_robin = 0
+price_gale_swift = 400
+price_neon_jay = 700
+price_golden_finch = 1200
+price_starling = 1500
+price_frost_owl = 1800
+price_shadow_wing = 2200
+price_ember_phoenix = 2500
+obstacle_pair_coin_reward = 1
+floating_coin_reward = 1
+new_best_coin_reward = 50
+easy_mission_coins = 50
+medium_mission_coins = 100
+hard_mission_coins = 175
+all_missions_bonus_coins = 150
+daily_login_base_coins = 25
+daily_login_step_coins = 15
+daily_login_max_coins = 100
+dash_duration = 1.4
+dash_cooldown = 18.0
+dash_speed_multiplier = 1.42
+shield_duration = 8.0
+shield_cooldown = 24.0
+shield_post_break_grace = 0.45
+phoenix_revival_delay = 1.2
+phoenix_post_revive_invuln = 2.0
+phoenix_safe_clear_radius = 290.0
+ghost_duration = 2.5
+ghost_cooldown = 28.0
+ghost_reform_fade_time = 0.3
+ghost_max_safety_extend = 0.65
+coin_aura_duration = 10.0
+coin_aura_cooldown = 25.0
+coin_aura_multiplier = 2
+chill_breeze_duration = 5.0
+chill_breeze_cooldown = 25.0
+chill_breeze_speed_multiplier = 0.6
+coin_magnet_duration = 8.0
+coin_magnet_cooldown = 22.0
+coin_magnet_radius = 220.0
+coin_magnet_pull_speed = 560.0
