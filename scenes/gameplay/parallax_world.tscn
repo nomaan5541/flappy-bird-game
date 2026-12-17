@@ -1,0 +1,102 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/parallax_scroll.gd" id="1_para"]
+[ext_resource type="Script" path="res://scripts/environments/segment_streamer.gd" id="2_seg"]
+[ext_resource type="Script" path="res://scripts/environments/cloud_pool.gd" id="3_cloud"]
+[ext_resource type="Script" path="res://scripts/environments/ambient_weather_layer.gd" id="4_amb"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/green_valley_ground_strip.png" id="5_ground"]
+
+[node name="ParallaxWorld" type="Node2D"]
+script = ExtResource("1_para")
+
+[node name="SkyLayer" type="Node2D" parent="."]
+z_index = -40
+
+[node name="SkyGradient" type="TextureRect" parent="SkyLayer"]
+offset_left = -1600.0
+offset_top = -320.0
+offset_right = 2320.0
+offset_bottom = 1600.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="CelestialRoot" type="Node2D" parent="SkyLayer"]
+z_index = 2
+position = Vector2(560, 185)
+
+[node name="DistantMountains" type="Node2D" parent="."]
+z_index = -30
+script = ExtResource("2_seg")
+pool_size = 8
+scroll_factor = 0.08
+edge_fade_uv = 0.13
+segment_scale = 0.95
+y_offset = 275.0
+recent_history_size = 1
+preload_margin_right = 840.0
+recycle_margin_left = 220.0
+
+[node name="DistantLandmarks" type="Node2D" parent="."]
+z_index = -26
+
+[node name="CloudLayer" type="Node2D" parent="."]
+z_index = -24
+script = ExtResource("3_cloud")
+max_clouds = 12
+min_y = 75.0
+max_y = 430.0
+
+[node name="MidgroundBase" type="ColorRect" parent="."]
+z_index = -20
+offset_left = -1600.0
+offset_top = 1015.0
+offset_right = 2320.0
+offset_bottom = 1320.0
+mouse_filter = 2
+color = Color(0.16, 0.58, 0.26, 1)
+
+[node name="MidgroundSegments" type="Node2D" parent="."]
+z_index = -18
+script = ExtResource("2_seg")
+pool_size = 10
+scroll_factor = 0.28
+edge_fade_uv = 0.09
+segment_scale = 1.05
+y_offset = -40.0
+recent_history_size = 2
+preload_margin_right = 760.0
+recycle_margin_left = 200.0
+
+[node name="AmbientWeather" type="Node2D" parent="."]
+script = ExtResource("4_amb")
+
+[node name="GroundSoilBackdrop" type="ColorRect" parent="."]
+z_index = 18
+offset_left = -1600.0
+offset_top = 1245.0
+offset_right = 2320.0
+offset_bottom = 1720.0
+mouse_filter = 2
+color = Color(0.3, 0.5, 0.14, 1)
+
+[node name="GroundLayer" type="Node2D" parent="."]
+z_index = 20
+
+[node name="GroundA" type="Sprite2D" parent="GroundLayer"]
+position = Vector2(-1200, 1058)
+scale = Vector2(0.95, 0.96)
+texture = ExtResource("5_ground")
+centered = false
+
+[node name="GroundB" type="Sprite2D" parent="GroundLayer"]
+position = Vector2(105.2, 1058)
+scale = Vector2(0.95, 0.96)
+texture = ExtResource("5_ground")
+centered = false
+
+[node name="GroundC" type="Sprite2D" parent="GroundLayer"]
+position = Vector2(1410.4, 1058)
+scale = Vector2(0.95, 0.96)
+texture = ExtResource("5_ground")
+centered = false
