@@ -1,0 +1,34 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/bird.gd" id="1_bird"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bird"]
+radius = 24.0
+
+[node name="Bird" type="CharacterBody2D" groups=["pf_entity"]]
+collision_layer = 1
+collision_mask = 6
+script = ExtResource("1_bird")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.26, 0.26)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(4, 2)
+shape = SubResource("CircleShape2D_bird")
+
+[node name="FeatherParticles" type="CPUParticles2D" parent="."]
+position = Vector2(-18, 6)
+emitting = false
+amount = 6
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.85
+direction = Vector2(-1, 0.2)
+spread = 42.0
+gravity = Vector2(0, 260)
+initial_velocity_min = 70.0
+initial_velocity_max = 155.0
+scale_amount_min = 4.0
+scale_amount_max = 8.0
+color = Color(0.25, 0.84, 0.82, 0.92)
