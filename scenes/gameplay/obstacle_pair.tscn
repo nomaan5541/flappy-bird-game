@@ -1,0 +1,65 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/obstacle_pair.gd" id="1_obs"]
+[ext_resource type="Texture2D" path="res://assets/obstacles/wood_pillar_top.png" id="2_top"]
+[ext_resource type="Texture2D" path="res://assets/obstacles/wood_pillar_bottom.png" id="3_bot"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(74, 1140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bot"]
+size = Vector2(74, 1140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_score"]
+size = Vector2(26, 260)
+
+[node name="ObstaclePair" type="Node2D" groups=["pf_entity"]]
+script = ExtResource("1_obs")
+
+[node name="TopPillar" type="Area2D" parent="."]
+position = Vector2(0, 120)
+collision_layer = 2
+collision_mask = 1
+
+[node name="ShaftExtension" type="Sprite2D" parent="TopPillar"]
+position = Vector2(0, -490)
+scale = Vector2(1.15, 1.3)
+texture = ExtResource("2_top")
+region_enabled = true
+region_rect = Rect2(0, 0, 122, 340)
+
+[node name="Sprite2D" type="Sprite2D" parent="TopPillar"]
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("2_top")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopPillar"]
+position = Vector2(0, -295)
+shape = SubResource("RectangleShape2D_top")
+
+[node name="BottomPillar" type="Area2D" parent="."]
+position = Vector2(0, 960)
+collision_layer = 2
+collision_mask = 1
+
+[node name="ShaftExtension" type="Sprite2D" parent="BottomPillar"]
+position = Vector2(0, 440)
+scale = Vector2(0.78, 1.3)
+texture = ExtResource("3_bot")
+region_enabled = true
+region_rect = Rect2(0, 210, 170, 421)
+
+[node name="Sprite2D" type="Sprite2D" parent="BottomPillar"]
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("3_bot")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomPillar"]
+position = Vector2(0, 345)
+shape = SubResource("RectangleShape2D_bot")
+
+[node name="ScoreZone" type="Area2D" parent="."]
+position = Vector2(28, 540)
+collision_layer = 4
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreZone"]
+shape = SubResource("RectangleShape2D_score")
