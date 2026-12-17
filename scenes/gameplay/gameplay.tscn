@@ -1,0 +1,346 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/gameplay.gd" id="1_gp"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/parallax_world.tscn" id="2_para"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/bird.tscn" id="3_bird"]
+[ext_resource type="Script" path="res://scripts/ui/gameplay_hud.gd" id="4_hud"]
+[ext_resource type="Texture2D" path="res://assets/icons/coin_icon.png" id="5_coin"]
+[ext_resource type="Texture2D" path="res://assets/icons/trophy_icon.png" id="6_trophy"]
+[ext_resource type="Texture2D" path="res://assets/icons/pause_icon.png" id="7_pause"]
+
+[node name="Gameplay" type="Node2D" groups=["pf_scene"]]
+script = ExtResource("1_gp")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(360, 640)
+
+[node name="ParallaxWorld" parent="." instance=ExtResource("2_para")]
+
+[node name="ObstacleContainer" type="Node2D" parent="."]
+z_index = 5
+
+[node name="Bird" parent="." instance=ExtResource("3_bird")]
+z_index = 12
+position = Vector2(210, 540)
+
+[node name="GameplayHUD" type="CanvasLayer" parent="."]
+layer = 10
+script = ExtResource("4_hud")
+
+[node name="FloatingLayer" type="Control" parent="GameplayHUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SafeMargin" type="MarginContainer" parent="GameplayHUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 26
+
+[node name="TopBar" type="HBoxContainer" parent="GameplayHUD/SafeMargin"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="CoinBadge" type="PanelContainer" parent="GameplayHUD/SafeMargin/TopBar"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="CoinHBox" type="HBoxContainer" parent="GameplayHUD/SafeMargin/TopBar/CoinBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="CoinIcon" type="TextureRect" parent="GameplayHUD/SafeMargin/TopBar/CoinBadge/CoinHBox"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinLabel" type="Label" parent="GameplayHUD/SafeMargin/TopBar/CoinBadge/CoinHBox"]
+layout_mode = 2
+mouse_filter = 2
+text = "0"
+
+[node name="ScoreLabel" type="Label" parent="GameplayHUD/SafeMargin/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+text = "0"
+horizontal_alignment = 1
+
+[node name="PauseButton" type="Button" parent="GameplayHUD/SafeMargin/TopBar"]
+custom_minimum_size = Vector2(98, 86)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_constants/icon_max_width = 48
+icon = ExtResource("7_pause")
+icon_alignment = 1
+expand_icon = true
+
+[node name="AbilityBar" type="VBoxContainer" parent="GameplayHUD/SafeMargin"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TopOffset" type="Control" parent="GameplayHUD/SafeMargin/AbilityBar"]
+custom_minimum_size = Vector2(0, 108)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="AbilityBadge" type="PanelContainer" parent="GameplayHUD/SafeMargin/AbilityBar"]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+
+[node name="AbilityBadgeLabel" type="Label" parent="GameplayHUD/SafeMargin/AbilityBar/AbilityBadge"]
+layout_mode = 2
+mouse_filter = 2
+text = "BREEZE BOOST"
+
+[node name="AbilityBottom" type="VBoxContainer" parent="GameplayHUD/SafeMargin"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+
+[node name="AbilityActionButton" type="Button" parent="GameplayHUD/SafeMargin/AbilityBottom"]
+visible = false
+custom_minimum_size = Vector2(236, 86)
+layout_mode = 2
+size_flags_horizontal = 8
+focus_mode = 0
+text = "DASH READY!"
+
+[node name="BottomPad" type="Control" parent="GameplayHUD/SafeMargin/AbilityBottom"]
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ReadyCenter" type="VBoxContainer" parent="GameplayHUD/SafeMargin"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+
+[node name="ReadyPanel" type="PanelContainer" parent="GameplayHUD/SafeMargin/ReadyCenter"]
+custom_minimum_size = Vector2(490, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="ReadyVBox" type="VBoxContainer" parent="GameplayHUD/SafeMargin/ReadyCenter/ReadyPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="ReadyTitle" type="Label" parent="GameplayHUD/SafeMargin/ReadyCenter/ReadyPanel/ReadyVBox"]
+layout_mode = 2
+mouse_filter = 2
+text = "TAP TO FLY!"
+horizontal_alignment = 1
+
+[node name="ReadyHint" type="Label" parent="GameplayHUD/SafeMargin/ReadyCenter/ReadyPanel/ReadyVBox"]
+layout_mode = 2
+mouse_filter = 2
+text = "Tap screen or press Space to flap"
+horizontal_alignment = 1
+
+[node name="ReadyBottomSpacer" type="Control" parent="GameplayHUD/SafeMargin/ReadyCenter"]
+custom_minimum_size = Vector2(0, 170)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ModalLayer" type="CanvasLayer" parent="GameplayHUD"]
+process_mode = 3
+layer = 20
+
+[node name="PauseOverlay" type="ColorRect" parent="GameplayHUD/ModalLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.12, 0.2, 0.58)
+
+[node name="PauseCenter" type="CenterContainer" parent="GameplayHUD/ModalLayer/PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseCard" type="PanelContainer" parent="GameplayHUD/ModalLayer/PauseOverlay/PauseCenter"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+
+[node name="PauseVBox" type="VBoxContainer" parent="GameplayHUD/ModalLayer/PauseOverlay/PauseCenter/PauseCard"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="PauseTitle" type="Label" parent="GameplayHUD/ModalLayer/PauseOverlay/PauseCenter/PauseCard/PauseVBox"]
+layout_mode = 2
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="GameplayHUD/ModalLayer/PauseOverlay/PauseCenter/PauseCard/PauseVBox"]
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 2
+focus_mode = 0
+text = "RESUME"
+
+[node name="RestartButton" type="Button" parent="GameplayHUD/ModalLayer/PauseOverlay/PauseCenter/PauseCard/PauseVBox"]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+focus_mode = 0
+text = "RESTART"
+
+[node name="AudioRow" type="HBoxContainer" parent="GameplayHUD/ModalLayer/PauseOverlay/PauseCenter/PauseCard/PauseVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="MusicToggle" type="Button" parent="GameplayHUD/ModalLayer/PauseOverlay/PauseCenter/PauseCard/PauseVBox/AudioRow"]
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "MUSIC: ON"
+
+[node name="SfxToggle" type="Button" parent="GameplayHUD/ModalLayer/PauseOverlay/PauseCenter/PauseCard/PauseVBox/AudioRow"]
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "SFX: ON"
+
+[node name="MenuButton" type="Button" parent="GameplayHUD/ModalLayer/PauseOverlay/PauseCenter/PauseCard/PauseVBox"]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+focus_mode = 0
+text = "MAIN MENU"
+
+[node name="GameOverOverlay" type="ColorRect" parent="GameplayHUD/ModalLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.12, 0.2, 0.62)
+
+[node name="GameOverCenter" type="CenterContainer" parent="GameplayHUD/ModalLayer/GameOverOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverCard" type="PanelContainer" parent="GameplayHUD/ModalLayer/GameOverOverlay/GameOverCenter"]
+custom_minimum_size = Vector2(590, 0)
+layout_mode = 2
+
+[node name="GameOverVBox" type="VBoxContainer" parent="GameplayHUD/ModalLayer/GameOverOverlay/GameOverCenter/GameOverCard"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="GameOverTitle" type="Label" parent="GameplayHUD/ModalLayer/GameOverOverlay/GameOverCenter/GameOverCard/GameOverVBox"]
+layout_mode = 2
+text = "FLIGHT COMPLETE"
+horizontal_alignment = 1
+
+[node name="NewBestBadge" type="PanelContainer" parent="GameplayHUD/ModalLayer/GameOverOverlay/GameOverCenter/GameOverCard/GameOverVBox"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="NewBestLabel" type="Label" parent="GameplayHUD/ModalLayer/GameOverOverlay/GameOverCenter/GameOverCard/GameOverVBox/NewBestBadge"]
+layout_mode = 2
+text = "NEW PERSONAL BEST!"
+horizontal_alignment = 1
+
+[node name="StatsBox" type="VBoxContainer" parent="GameplayHUD/ModalLayer/GameOverOverlay/GameOverCenter/GameOverCard/GameOverVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ScoreRow" type="HBoxContainer" parent="GameplayHUD/ModalLayer/GameOverOverlay/GameOverCenter/GameOverCard/GameOverVBox/StatsBox"]
+layout_mode = 2
+
+[node name="ScoreKey" type="Label" parent="GameplayHUD/ModalLayer/GameOverOverlay/GameOverCenter/GameOverCard/GameOverVBox/StatsBox/ScoreRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Score"
+
+[node name="ScoreVal" type="Label" parent="GameplayHUD/ModalLayer/GameOverOverlay/GameOverCenter/GameOverCard/GameOverVBox/StatsBox/ScoreRow"]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="BestRow" type="HBoxContainer" parent="GameplayHUD/ModalLayer/GameOverOverlay/GameOverCenter/GameOverCard/GameOverVBox/StatsBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TrophyIcon" type="TextureRect" parent="GameplayHUD/ModalLayer/GameOverOverlay/GameOverCenter/GameOverCard/GameOverVBox/StatsBox/BestRow"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("6_trophy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BestKey" type="Label" parent="GameplayHUD/ModalLayer/GameOverOverlay/GameOverCenter/GameOverCard/GameOverVBox/StatsBox/BestRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Best"
+
+[node name="BestVal" type="Label" parent="GameplayHUD/ModalLayer/GameOverOverlay/GameOverCenter/GameOverCard/GameOverVBox/StatsBox/BestRow"]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="CoinsRow" type="HBoxContainer" parent="GameplayHUD/ModalLayer/GameOverOverlay/GameOverCenter/GameOverCard/GameOverVBox/StatsBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CoinIcon" type="TextureRect" parent="GameplayHUD/ModalLayer/GameOverOverlay/GameOverCenter/GameOverCard/GameOverVBox/StatsBox/CoinsRow"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("5_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinsKey" type="Label" parent="GameplayHUD/ModalLayer/GameOverOverlay/GameOverCenter/GameOverCard/GameOverVBox/StatsBox/CoinsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Coins Collected"
+
+[node name="CoinsVal" type="Label" parent="GameplayHUD/ModalLayer/GameOverOverlay/GameOverCenter/GameOverCard/GameOverVBox/StatsBox/CoinsRow"]
+layout_mode = 2
+text = "+0"
+horizontal_alignment = 2
+
+[node name="PlayAgainButton" type="Button" parent="GameplayHUD/ModalLayer/GameOverOverlay/GameOverCenter/GameOverCard/GameOverVBox"]
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 2
+focus_mode = 0
+text = "PLAY AGAIN"
+
+[node name="HomeButton" type="Button" parent="GameplayHUD/ModalLayer/GameOverOverlay/GameOverCenter/GameOverCard/GameOverVBox"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+focus_mode = 0
+text = "HOME"
