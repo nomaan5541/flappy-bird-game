@@ -1,0 +1,341 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/parallax_world.tscn" id="2_para"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/bird.tscn" id="3_bird"]
+[ext_resource type="Texture2D" path="res://assets/icons/trophy_icon.png" id="4_trophy"]
+[ext_resource type="Texture2D" path="res://assets/icons/coin_icon.png" id="5_coin"]
+[ext_resource type="Texture2D" path="res://assets/icons/gem_icon.png" id="6_gem"]
+[ext_resource type="Texture2D" path="res://assets/icons/gift_icon.png" id="7_gift"]
+[ext_resource type="Texture2D" path="res://assets/icons/mission_icon.png" id="8_mission"]
+[ext_resource type="Texture2D" path="res://assets/icons/feather_icon.png" id="9_feather"]
+[ext_resource type="Script" path="res://scripts/ui/mode_preview_strip.gd" id="10_modes"]
+[ext_resource type="Texture2D" path="res://assets/icons/level_icon.png" id="11_level"]
+[ext_resource type="Texture2D" path="res://assets/icons/settings_icon.png" id="12_settings"]
+
+[node name="MainMenu" type="Node2D" groups=["pf_scene"]]
+script = ExtResource("1_menu")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(360, 640)
+
+[node name="ParallaxWorld" parent="." instance=ExtResource("2_para")]
+
+[node name="BirdPreview" parent="." instance=ExtResource("3_bird")]
+z_index = 10
+position = Vector2(360, 448)
+scale = Vector2(1.44, 1.44)
+
+[node name="AtmosphereLayer" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="ModeAtmosphereOverlay" type="ColorRect" parent="AtmosphereLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.14, 0.72, 0.38, 0)
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="SafeMargin" type="MarginContainer" parent="UILayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 18
+
+[node name="RootVBox" type="VBoxContainer" parent="UILayer/SafeMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="TopBar" type="HBoxContainer" parent="UILayer/SafeMargin/RootVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="ProfileBadge" type="PanelContainer" parent="UILayer/SafeMargin/RootVBox/TopBar"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="ProfileHBox" type="HBoxContainer" parent="UILayer/SafeMargin/RootVBox/TopBar/ProfileBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="LevelIcon" type="TextureRect" parent="UILayer/SafeMargin/RootVBox/TopBar/ProfileBadge/ProfileHBox"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("11_level")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ProfileVBox" type="VBoxContainer" parent="UILayer/SafeMargin/RootVBox/TopBar/ProfileBadge/ProfileHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="LevelLabel" type="Label" parent="UILayer/SafeMargin/RootVBox/TopBar/ProfileBadge/ProfileHBox/ProfileVBox"]
+layout_mode = 2
+mouse_filter = 2
+text = "LV 1"
+
+[node name="XpBar" type="ProgressBar" parent="UILayer/SafeMargin/RootVBox/TopBar/ProfileBadge/ProfileHBox/ProfileVBox"]
+custom_minimum_size = Vector2(96, 15)
+layout_mode = 2
+mouse_filter = 2
+max_value = 100.0
+show_percentage = false
+
+[node name="CoinBadge" type="PanelContainer" parent="UILayer/SafeMargin/RootVBox/TopBar"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="CoinHBox" type="HBoxContainer" parent="UILayer/SafeMargin/RootVBox/TopBar/CoinBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="CoinIcon" type="TextureRect" parent="UILayer/SafeMargin/RootVBox/TopBar/CoinBadge/CoinHBox"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("5_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinLabel" type="Label" parent="UILayer/SafeMargin/RootVBox/TopBar/CoinBadge/CoinHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+text = "25"
+
+[node name="GemBadge" type="PanelContainer" parent="UILayer/SafeMargin/RootVBox/TopBar"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="GemHBox" type="HBoxContainer" parent="UILayer/SafeMargin/RootVBox/TopBar/GemBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="GemIcon" type="TextureRect" parent="UILayer/SafeMargin/RootVBox/TopBar/GemBadge/GemHBox"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_gem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GemLabel" type="Label" parent="UILayer/SafeMargin/RootVBox/TopBar/GemBadge/GemHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+text = "10"
+
+[node name="Spacer" type="Control" parent="UILayer/SafeMargin/RootVBox/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="SettingsButton" type="Button" parent="UILayer/SafeMargin/RootVBox/TopBar"]
+custom_minimum_size = Vector2(182, 76)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_constants/h_separation = 8
+theme_override_constants/icon_max_width = 44
+text = "SETTINGS"
+icon = ExtResource("12_settings")
+expand_icon = true
+
+[node name="TitleBox" type="VBoxContainer" parent="UILayer/SafeMargin/RootVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="TitleTop" type="Label" parent="UILayer/SafeMargin/RootVBox/TitleBox"]
+layout_mode = 2
+mouse_filter = 2
+text = "SKYWARD"
+horizontal_alignment = 1
+
+[node name="TitleBottom" type="Label" parent="UILayer/SafeMargin/RootVBox/TitleBox"]
+layout_mode = 2
+mouse_filter = 2
+text = "FEATHER QUEST"
+horizontal_alignment = 1
+
+[node name="SubtitleBadge" type="PanelContainer" parent="UILayer/SafeMargin/RootVBox/TitleBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="SubtitleLabel" type="Label" parent="UILayer/SafeMargin/RootVBox/TitleBox/SubtitleBadge"]
+layout_mode = 2
+mouse_filter = 2
+text = "EMERALD VALLEY  •  CLASSIC FLIGHT"
+horizontal_alignment = 1
+
+[node name="CenterSpacer" type="Control" parent="UILayer/SafeMargin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="ModePreviewStrip" type="HBoxContainer" parent="UILayer/SafeMargin/RootVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+script = ExtResource("10_modes")
+
+[node name="BottomCenter" type="CenterContainer" parent="UILayer/SafeMargin/RootVBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BottomArea" type="VBoxContainer" parent="UILayer/SafeMargin/RootVBox/BottomCenter"]
+custom_minimum_size = Vector2(680, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="LobbyRow" type="HBoxContainer" parent="UILayer/SafeMargin/RootVBox/BottomCenter/BottomArea"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="DailyRewardBtn" type="Button" parent="UILayer/SafeMargin/RootVBox/BottomCenter/BottomArea/LobbyRow"]
+custom_minimum_size = Vector2(162, 142)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_constants/icon_max_width = 78
+text = "DAILY"
+icon = ExtResource("7_gift")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="MissionsBtn" type="Button" parent="UILayer/SafeMargin/RootVBox/BottomCenter/BottomArea/LobbyRow"]
+custom_minimum_size = Vector2(162, 142)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_constants/icon_max_width = 78
+text = "MISSIONS"
+icon = ExtResource("8_mission")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="BirdsBtn" type="Button" parent="UILayer/SafeMargin/RootVBox/BottomCenter/BottomArea/LobbyRow"]
+custom_minimum_size = Vector2(162, 142)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_constants/icon_max_width = 78
+text = "BIRDS"
+icon = ExtResource("9_feather")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="WorldsBtn" type="Button" parent="UILayer/SafeMargin/RootVBox/BottomCenter/BottomArea/LobbyRow"]
+custom_minimum_size = Vector2(162, 142)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_constants/icon_max_width = 78
+text = "WORLDS"
+icon = ExtResource("4_trophy")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="StatusTicker" type="PanelContainer" parent="UILayer/SafeMargin/RootVBox/BottomCenter/BottomArea"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="TickerLabel" type="Label" parent="UILayer/SafeMargin/RootVBox/BottomCenter/BottomArea/StatusTicker"]
+layout_mode = 2
+mouse_filter = 2
+text = "Best: 0  •  Pass 5 Archways (0/5)"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="UILayer/SafeMargin/RootVBox/BottomCenter/BottomArea"]
+custom_minimum_size = Vector2(490, 118)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "PLAY"
+
+[node name="ControlsHint" type="Label" parent="UILayer/SafeMargin/RootVBox/BottomCenter/BottomArea"]
+layout_mode = 2
+mouse_filter = 2
+text = "Tap, Click, or Press Space to Flap"
+horizontal_alignment = 1
+
+[node name="ModalLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="ModalOverlay" type="ColorRect" parent="ModalLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.12, 0.2, 0.62)
+
+[node name="ModalCenter" type="CenterContainer" parent="ModalLayer/ModalOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ModalCard" type="PanelContainer" parent="ModalLayer/ModalOverlay/ModalCenter"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+
+[node name="ModalVBox" type="VBoxContainer" parent="ModalLayer/ModalOverlay/ModalCenter/ModalCard"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ModalHeader" type="HBoxContainer" parent="ModalLayer/ModalOverlay/ModalCenter/ModalCard/ModalVBox"]
+layout_mode = 2
+
+[node name="ModalTitle" type="Label" parent="ModalLayer/ModalOverlay/ModalCenter/ModalCard/ModalVBox/ModalHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "LOBBY"
+
+[node name="CloseButton" type="Button" parent="ModalLayer/ModalOverlay/ModalCenter/ModalCard/ModalVBox/ModalHeader"]
+custom_minimum_size = Vector2(68, 60)
+layout_mode = 2
+focus_mode = 0
+text = "X"
+
+[node name="ModalBody" type="VBoxContainer" parent="ModalLayer/ModalOverlay/ModalCenter/ModalCard/ModalVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
